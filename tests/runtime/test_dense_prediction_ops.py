@@ -60,7 +60,7 @@ def kernel(request, tmp_path_factory):
 )
 @pytest.mark.parametrize("align,half", [(False, False), (True, False), (False, True)])
 def test_resize(kernel, shape, size, align, half):
-    import tensorflow as tf
+    tf = pytest.importorskip("tensorflow")
 
     x = np.random.default_rng(31).normal(size=shape).astype("float32")
     expected = tf.raw_ops.ResizeBilinear(

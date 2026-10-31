@@ -31,7 +31,9 @@ class BinPacking:
         self.max_memory_usage = 0
 
     def greedy_ESF(self):  # Earliest Start First (ESF)
-        tensor_lifetime = self.tensor_lifetime.sort_values(by="lower")
+        tensor_lifetime = self.tensor_lifetime.sort_values(
+            by=["lower", "id"], kind="mergesort"
+        )
         offsets = {}
         active_tensors = []
 
@@ -64,14 +66,21 @@ class BinPacking:
         self._save_offsets(tensor_lifetime, offsets)
 
     def greedy_EDF(self):  # Earliest Deadline First (EDF)
-        self._allocate_ordered(self.tensor_lifetime.sort_values(by="upper"))
+        self._allocate_ordered(
+            self.tensor_lifetime.sort_values(by=["upper", "id"], kind="mergesort")
+        )
 
     def greedy_LLF(self):  # Longest Lifetime First (LLF)
         self.tensor_lifetime["lifetime_length"] = (
             self.tensor_lifetime["upper"] - self.tensor_lifetime["lower"]
         )
+        # Stable secondary key: equal lifetimes must not depend on quicksort ties.
         self._allocate_ordered(
-            self.tensor_lifetime.sort_values(by="lifetime_length", ascending=False),
+            self.tensor_lifetime.sort_values(
+                by=["lifetime_length", "id"],
+                ascending=[False, True],
+                kind="mergesort",
+            ),
             check_future_overlap=True,
         )
 

@@ -134,6 +134,7 @@ int main(void) {{
             "runtime/src/operators/relu.c",
             "runtime/src/operators/reshape.c",
             "runtime/src/aidget_utils.c",
+            "-lm",
             "-o",
             str(exe),
         ],
