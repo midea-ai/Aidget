@@ -6,6 +6,7 @@
 import math
 
 import tflite
+
 from converter.utils.tflite_model import builtin_operator_name
 
 # Standard FP32 Conv2D lowers at most four output positions at a time.

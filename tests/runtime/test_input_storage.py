@@ -12,6 +12,7 @@ import flatbuffers
 import numpy as np
 import pytest
 import tflite
+
 from converter.pipeline import ConversionOptions, convert_model
 
 ROOT = Path(__file__).resolve().parents[2]

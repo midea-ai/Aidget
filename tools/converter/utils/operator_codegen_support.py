@@ -26,7 +26,7 @@ class OperatorCodegenSupport:
             * (1 << (total_signed_bits - input_integer_bits))
             / (1 << input_left_shift)
         )
-        return int(math.floor(max_input_rescaled))
+        return math.floor(max_input_rescaled)
 
     @staticmethod
     def calculate_quantized_scale_and_shift(double_scale):

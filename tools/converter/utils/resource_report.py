@@ -115,10 +115,12 @@ def write_resource_report(
             "const is a C qualifier; actual RAM/Flash placement and access speed depend on the linker and board.",
             "Target measurements require the final firmware ELF/map and stack measurements; null means unmeasured.",
             "Do not add parameter counts to linker section totals: the sections already include them.",
-            "memory_reuse compares the sum of planned allocation sizes with arena capacity, "
-            "including any pooled workspace and recorded padding. It excludes weights, "
-            "external scratch, stack and allocator/linker overhead; RESHAPE aliases are "
-            "not counted again. A zero baseline has no defined savings percentage.",
+            (
+                "memory_reuse compares the sum of planned allocation sizes with arena capacity, "
+                "including any pooled workspace and recorded padding. It excludes weights, "
+                "external scratch, stack and allocator/linker overhead; RESHAPE aliases are "
+                "not counted again. A zero baseline has no defined savings percentage."
+            ),
         ],
     }
     Path(path).write_text(json.dumps(report, indent=2) + "\n")

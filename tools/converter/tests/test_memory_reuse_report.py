@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from converter.pipeline import ConversionOptions, convert_model
 from converter.utils.resource_report import memory_reuse_summary
 

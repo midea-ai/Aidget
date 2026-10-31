@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+
 from converter.utils import tflite_model
 
 ROOT = Path(__file__).resolve().parents[2]

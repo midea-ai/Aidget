@@ -221,7 +221,7 @@ class ModelAnalyzer:
 
         except FileNotFoundError:
             print(f"CSV file not found: {output_csv}")
-        except Exception as e:
+        except (OSError, ValueError, ImportError, RuntimeError) as e:
             print(f"An error occurred during MACs analysis: {e}")
 
 

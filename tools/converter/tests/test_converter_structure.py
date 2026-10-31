@@ -7,6 +7,7 @@ from io import StringIO
 from pathlib import Path
 
 import numpy as np
+
 from converter.cli import create_parser
 from converter.pipeline import ConversionOptions, ConversionPaths
 from converter.utils.generate_op_config import (
@@ -25,9 +26,12 @@ class ConverterStructureTests(unittest.TestCase):
 
     def test_legacy_neon_flags_are_rejected(self):
         for flag in ("--neon-enabled", "--neon_enabled"):
-            with self.subTest(flag=flag):
-                with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
-                    create_parser().parse_args(["model.tflite", "Example", flag])
+            with (
+                self.subTest(flag=flag),
+                redirect_stderr(StringIO()),
+                self.assertRaises(SystemExit),
+            ):
+                create_parser().parse_args(["model.tflite", "Example", flag])
 
     def test_conversion_paths_are_derived_in_one_place(self):
         options = ConversionOptions(

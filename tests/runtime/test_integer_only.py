@@ -11,8 +11,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 import tflite
-from converter.pipeline import ConversionOptions, convert_model
 from int8_model import convolution_model
+
+from converter.pipeline import ConversionOptions, convert_model
 
 ROOT = Path(__file__).resolve().parents[2]
 pytestmark = pytest.mark.skipif(
@@ -99,6 +100,7 @@ int main(int argc, char **argv) {{
         if integer_only:
             mismatch = subprocess.run(
                 [x for x in command if x != "-DUSE_TENSORFLOW_ROUNDING"],
+                check=False,
                 cwd=ROOT,
                 capture_output=True,
             )

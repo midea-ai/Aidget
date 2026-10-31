@@ -182,6 +182,7 @@ def test_row2_requires_direct(tmp_path):
             "-o",
             str(tmp_path / "bad.o"),
         ],
+        check=False,
         cwd=ROOT,
         capture_output=True,
     )

@@ -9,6 +9,7 @@ from io import StringIO
 import numpy as np
 import pytest
 import tflite
+
 from converter.utils.generate_op_config import OperatorConfigGenerator
 
 

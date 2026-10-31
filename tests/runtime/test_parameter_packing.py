@@ -7,6 +7,7 @@ from io import StringIO
 
 import numpy as np
 import pytest
+
 from converter.utils.operator_codegen_support import OperatorCodegenSupport
 
 

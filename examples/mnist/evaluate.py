@@ -170,7 +170,11 @@ def build(args, report):
     with (args.build_dir / "build.log").open("w") as log:
         for command in (make_command, compile_command):
             result = subprocess.run(
-                command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT
+                command,
+                check=False,
+                cwd=ROOT,
+                stdout=log,
+                stderr=subprocess.STDOUT,
             )
             if result.returncode:
                 raise RuntimeError(f"Build failed; see {args.build_dir / 'build.log'}")

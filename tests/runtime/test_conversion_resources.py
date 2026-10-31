@@ -9,8 +9,9 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from converter.pipeline import ConversionOptions, convert_model
 from demo.create_model import create_model
+
+from converter.pipeline import ConversionOptions, convert_model
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -146,6 +147,7 @@ def test_unsupported_type_and_uint8_quantize_are_rejected():
     from unittest.mock import Mock
 
     import tflite
+
     from converter.utils.capabilities import runtime_function
 
     model, graph, op = Mock(), Mock(), Mock()

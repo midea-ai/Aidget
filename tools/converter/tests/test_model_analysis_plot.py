@@ -8,10 +8,11 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
-from converter.utils.plotting import plot_model_analysis
 from matplotlib.backends.backend_agg import FigureCanvasAgg, RendererAgg
 from matplotlib.figure import Figure
 from PIL import Image
+
+from converter.utils.plotting import plot_model_analysis
 
 
 def assert_labels_clear(figure):

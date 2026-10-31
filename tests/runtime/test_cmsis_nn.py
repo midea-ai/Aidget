@@ -10,9 +10,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 import tflite
-from converter.pipeline import ConversionOptions, convert_model
 from int8_model import convolution_model
 from test_tflite_alignment import single_op_model
+
+from converter.pipeline import ConversionOptions, convert_model
 
 litert = pytest.importorskip("ai_edge_litert.interpreter")
 Interpreter, OpResolverType = litert.Interpreter, litert.OpResolverType

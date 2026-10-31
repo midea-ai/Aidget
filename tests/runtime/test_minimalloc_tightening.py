@@ -3,14 +3,12 @@
 
 """Capacity-objective regression and safe fallback, without model weights."""
 
-import sys
 from pathlib import Path
 
 import pytest
-from converter.utils import minimalloc_planner as policy
+from minimalloc import Solution, Solver, SolverParams, from_csv
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "third_party/minimalloc"))
-from minimalloc import Solution, Solver, SolverParams, from_csv  # noqa: E402
+from converter.utils import minimalloc_planner as policy
 
 
 def test_xception_first_feasible_is_not_minimum():

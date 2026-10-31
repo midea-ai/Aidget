@@ -7,6 +7,7 @@ from unittest.mock import Mock
 
 import numpy as np
 import pytest
+
 from converter.utils.save_model_to_header import ModelHeaderGenerator
 
 BINDING_CASES = [

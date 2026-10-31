@@ -7,8 +7,9 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from converter.pipeline import ConversionOptions, convert_model
 from test_input_storage import reshape_relu_chain
+
+from converter.pipeline import ConversionOptions, convert_model
 
 ROOT = Path(__file__).resolve().parents[2]
 

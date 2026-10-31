@@ -8,10 +8,11 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from demo.create_model import create_model
+
 from converter.cli import create_parser
 from converter.pipeline import ConversionOptions, convert_model
 from converter.utils.hybrid import expand_conv_weights
-from demo.create_model import create_model
 
 
 def test_default_and_non_hybrid_unchanged(tmp_path):

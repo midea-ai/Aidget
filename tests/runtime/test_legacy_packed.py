@@ -11,10 +11,11 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from converter.utils.operator_codegen_support import OperatorCodegenSupport
 from test_conv_fp32 import Config as FloatConv
 from test_depthwise_fp32 import Matrix, Tensor
 from test_parameter_packing import parameter_bytes
+
+from converter.utils.operator_codegen_support import OperatorCodegenSupport
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -278,6 +279,7 @@ def test_native_gemm_tail_columns(library, depth):
 
 def test_bias_free_model_converts_builds_and_runs_with_legacy_packing(tmp_path):
     from check.tflite.consistency.results import parse_result_txt
+
     from converter.pipeline import ConversionOptions, convert_model
 
     outputs = []

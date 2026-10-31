@@ -9,6 +9,7 @@ all options of every listed TFLite operator have been numerically validated.
 
 import numpy as np
 import tflite
+
 from converter.utils.tflite_model import builtin_operator_name
 
 RUNTIME_FUNCTIONS = frozenset(
@@ -143,7 +144,7 @@ def runtime_function(model, graph, op):
         tensor = graph.Tensors(op.Inputs(0))
         axes_tensor = graph.Tensors(op.Inputs(1))
         axes = np.frombuffer(model.Buffers(axes_tensor.Buffer()).DataAsNumpy(), dtype=np.int32)
-        if tensor.ShapeLength() == 4 and sorted(set(int(v) % 4 for v in axes)) == [1, 2]:
+        if tensor.ShapeLength() == 4 and sorted({int(v) % 4 for v in axes}) == [1, 2]:
             return "aidget_mean_spatial"
     function = "aidget_" + name.lower() + suffix
     if function not in RUNTIME_FUNCTIONS:

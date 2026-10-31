@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
 from converter.utils import tensor_address_allocation as allocation
 
 ROOT = Path(__file__).resolve().parents[2]

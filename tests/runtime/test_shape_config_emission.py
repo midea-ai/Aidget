@@ -10,8 +10,9 @@ import flatbuffers
 import numpy as np
 import pytest
 import tflite
-from converter.utils.generate_op_config import OperatorConfigGenerator
 from test_config_emission import make_generator
+
+from converter.utils.generate_op_config import OperatorConfigGenerator
 
 NAMES = ("LEAKY_RELU", "LOGISTIC", "PAD", "PACK", "UNPACK", "SLICE", "SUM", "TRANSPOSE")
 DTYPES = (tflite.TensorType.FLOAT32, tflite.TensorType.INT8, tflite.TensorType.UINT8)

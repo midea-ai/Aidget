@@ -1,0 +1,7 @@
+[tool.isort]
+profile = "black"
+known_first_party = ["converter"]
+skip = ["schema.py"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["converter"]

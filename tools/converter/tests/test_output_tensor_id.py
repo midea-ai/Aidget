@@ -8,8 +8,9 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from converter.pipeline import ConversionOptions, convert_model
 from demo.create_model import create_model
+
+from converter.pipeline import ConversionOptions, convert_model
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -52,6 +53,7 @@ def test_output_tensor_id_reads_descriptors(tmp_path, multiple_outputs, ids):
             "-o",
             str(executable),
         ],
+        check=False,
         capture_output=True,
         text=True,
     )

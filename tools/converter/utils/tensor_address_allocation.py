@@ -8,12 +8,13 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
-from converter.utils.plotting import add_svg_tooltips
-from converter.utils.resource_report import memory_reuse_summary
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.ticker import FixedLocator, FuncFormatter, MaxNLocator
 from matplotlib.transforms import Bbox
+
+from converter.utils.plotting import add_svg_tooltips
+from converter.utils.resource_report import memory_reuse_summary
 
 MINIMALLOC_DIR = Path(__file__).resolve().parents[3] / "third_party" / "minimalloc"
 logger = logging.getLogger(__name__)
@@ -133,7 +134,11 @@ class BinPacking:
 
         # Paths remain individual option values; no shell interprets their contents.
         result = subprocess.run(
-            minimalloc_command, shell=False, capture_output=True, text=True
+            minimalloc_command,
+            check=False,
+            shell=False,
+            capture_output=True,
+            text=True,
         )
 
         if result.returncode != 0:
@@ -148,8 +153,9 @@ class BinPacking:
             _mini = str(MINIMALLOC_DIR)
             if _mini not in sys.path:
                 sys.path.insert(0, _mini)
-            from converter.utils.minimalloc_planner import optimize
             from minimalloc import from_csv, to_csv
+
+            from converter.utils.minimalloc_planner import optimize
 
             with open(self.csv_input, "r") as f:
                 problem = from_csv(f.read())
@@ -164,7 +170,7 @@ class BinPacking:
             )
             logger.debug("minimalloc (Python) ran successfully")
             return True
-        except Exception as e:
+        except (OSError, ValueError, RuntimeError, ImportError) as e:
             print("Error running minimalloc (Python):", e)
             return False
 

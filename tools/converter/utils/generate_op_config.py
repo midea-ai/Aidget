@@ -5,6 +5,7 @@ import math
 
 import numpy as np
 import tflite
+
 from converter.utils import schema
 from converter.utils.operator_codegen_support import OperatorCodegenSupport
 from converter.utils.tflite_model import (
@@ -183,7 +184,7 @@ class OperatorConfigGenerator(OperatorCodegenSupport):
         ):
             rank = self.subgraph.Tensors(operator.Inputs(0)).ShapeLength()
             axes = sorted(
-                set(int(axis) % rank for axis in self._read_int32_input(operator, 1))
+                {int(axis) % rank for axis in self._read_int32_input(operator, 1)}
             )
             if not axes or (
                 axes != list(range(axes[0], rank))
@@ -876,7 +877,7 @@ aidget_div_config_t <layer_name>_config = {
             if len(tensor_second.ShapeAsNumpy()) == 1:
                 channel = tensor_second.ShapeAsNumpy()[-1:][0]
                 tensor_info = tensor_info.replace(
-                    "<tensor_shape>", f"{{1, 1, 1,  {str(channel)}}}"
+                    "<tensor_shape>", f"{{1, 1, 1,  {channel!s}}}"
                 )
             else:
                 batch, height, width, channel = self.get_tensor_dimensions(
@@ -884,7 +885,7 @@ aidget_div_config_t <layer_name>_config = {
                 )
                 tensor_info = tensor_info.replace(
                     "<tensor_shape>",
-                    f"{{{str(batch)}, {str(height)}, {str(width)}, {str(channel)}}}",
+                    f"{{{batch!s}, {height!s}, {width!s}, {channel!s}}}",
                 )
 
             tensor_info = tensor_info.replace("<p_tensor>", "(void*)" + p_weight)
@@ -967,9 +968,9 @@ aidget_fully_connected_q_config_t {layer_name.lower()}_config = {{
             has_bias = False
 
         if has_bias:
-            config = config.replace("<has_bias>", str("true"))
+            config = config.replace("<has_bias>", "true")
         else:
-            config = config.replace("<has_bias>", str("false"))
+            config = config.replace("<has_bias>", "false")
 
         if weight_tensor.Type() in [tflite.TensorType.INT8, tflite.TensorType.UINT8]:
             weight_scale = weight_tensor.Quantization().Scale(0)
@@ -988,7 +989,7 @@ aidget_fully_connected_q_config_t {layer_name.lower()}_config = {{
             config = config.replace("<scale_shift>", str(scale_shift))
 
         if self.neon:
-            config = config.replace("<reordering>", str("true"))
+            config = config.replace("<reordering>", "true")
             weight_shape = weight_tensor.ShapeAsNumpy()
             kc = weight_shape[1]
             nc = weight_shape[0]
@@ -1024,7 +1025,7 @@ aidget_fully_connected_q_config_t {layer_name.lower()}_config = {{
                 )
                 config = config.replace("<p_weight>", p_weight)
         else:
-            config = config.replace("<reordering>", str("false"))
+            config = config.replace("<reordering>", "false")
             p_weight = (
                 self.process_weights(layer_name, weights, "weight", params_fp)
                 if has_bias
@@ -1413,9 +1414,9 @@ aidget_transpose_conv_q_config_t <layer_name>_config = {
             has_bias = False
 
         if has_bias:
-            config = config.replace("<has_bias>", str("true"))
+            config = config.replace("<has_bias>", "true")
         else:
-            config = config.replace("<has_bias>", str("false"))
+            config = config.replace("<has_bias>", "false")
 
         tensor_index = operator.Inputs(1)
         weight_tensor = subgraph.Tensors(tensor_index)

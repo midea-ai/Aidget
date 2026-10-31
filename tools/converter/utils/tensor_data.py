@@ -71,13 +71,11 @@ def append_zero_filled_tensors(
         for tensor_index in sorted(tensor_sizes):
             size = tensor_sizes[tensor_index]
             offsets[tensor_index] = total_size
-            for _ in range(size):
-                params_file.write("0, ")
+            params_file.writelines("0, " for _ in range(size))
             total_size += size
 
             padding = (alignment - total_size % alignment) % alignment
-            for _ in range(padding):
-                params_file.write("0, ")
+            params_file.writelines("0, " for _ in range(padding))
             total_size += padding
     return offsets, total_size
 

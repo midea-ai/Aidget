@@ -7,22 +7,23 @@ import xml.etree.ElementTree as ET
 
 import pandas as pd
 import pytest
-from converter.utils.tensor_address_allocation import BinPacking
 from matplotlib.figure import Figure
 from PIL import Image
+
+from converter.utils.tensor_address_allocation import BinPacking
 
 
 def test_dense_plot_keeps_labels_inside_blocks_and_all_details_in_svg(
     tmp_path, monkeypatch
 ):
-    rows = [dict(id=10, lower=0, upper=500, size=65536, offset=0)]
+    rows = [{"id": 10, "lower": 0, "upper": 500, "size": 65536, "offset": 0}]
     rows.extend(
-        dict(id=100000 + i, lower=0, upper=500, size=16, offset=65536 + i * 16)
+        {"id": 100000 + i, "lower": 0, "upper": 500, "size": 16, "offset": 65536 + i * 16}
         for i in range(200)
     )
-    rows.append(dict(id=222222222, lower=1000, upper=1018, size=32768, offset=0))
+    rows.append({"id": 222222222, "lower": 1000, "upper": 1018, "size": 32768, "offset": 0})
     # The timeline can be much longer than the number of allocations.
-    rows.append(dict(id=987654321, lower=1500, upper=1501, size=32768, offset=0))
+    rows.append({"id": 987654321, "lower": 1500, "upper": 1501, "size": 32768, "offset": 0})
     csv = tmp_path / "offsets.csv"
     pd.DataFrame(rows).to_csv(csv, index=False)
     original_csv = csv.read_bytes()

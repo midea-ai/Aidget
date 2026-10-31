@@ -90,9 +90,10 @@ def test_convolution_against_scalar_with_workspace_guards(tmp_path, per_channel)
 
 
 def test_official_workspace_queries_are_required(tmp_path):
+    from int8_model import convolution_model
+
     from converter.utils.scratch import scratch_sizes
     from converter.utils.tflite_model import load_model
-    from int8_model import convolution_model
 
     path = tmp_path / "conv.tflite"
     path.write_bytes(convolution_model())

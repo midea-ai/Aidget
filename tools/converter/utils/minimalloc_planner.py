@@ -39,11 +39,10 @@ def checked_height(problem, solution):
         for other, other_offset in zip(buffers[:i], offsets[:i]):
             if max(buffer.lifespan.lower, other.lifespan.lower) < min(
                 buffer.lifespan.upper, other.lifespan.upper
+            ) and max(offset, other_offset) < min(
+                offset + buffer.size, other_offset + other.size
             ):
-                if max(offset, other_offset) < min(
-                    offset + buffer.size, other_offset + other.size
-                ):
-                    raise ValueError("Overlapping live allocations")
+                raise ValueError("Overlapping live allocations")
     return max((o + b.size for b, o in zip(buffers, offsets)), default=0)
 
 

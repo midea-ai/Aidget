@@ -10,9 +10,10 @@ from pathlib import Path
 
 import pytest
 from check.tflite.consistency.results import parse_result_txt
+from demo.create_model import create_model
+
 from converter.cli import main
 from converter.pipeline import ConversionOptions, convert_model
-from demo.create_model import create_model
 
 ROOT = Path(__file__).resolve().parents[2]
 

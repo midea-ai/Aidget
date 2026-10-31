@@ -5,6 +5,7 @@
 
 import pandas as pd
 import pytest
+
 from converter.utils.tensor_address_allocation import BinPacking
 
 

@@ -7,6 +7,7 @@ import os
 
 import numpy as np
 import tflite
+
 from converter.utils import schema
 from converter.utils.capabilities import runtime_function
 from converter.utils.demo_generator import generate_demo_c
@@ -395,10 +396,7 @@ class ModelHeaderGenerator:
                 f"static inline int get_{model_name}_output_tensor_id(int index) {{\n"
                 "    switch (index) {\n"
             )
-            for slot, tensor_id in enumerate(self.output_indices):
-                model_fp.write(
-                    f"        case {slot}: return {model_name}_tensor_{tensor_id}.identifier;\n"
-                )
+            model_fp.writelines(f"        case {slot}: return {model_name}_tensor_{tensor_id}.identifier;\n" for slot, tensor_id in enumerate(self.output_indices))
             model_fp.write(
                 "        default: return -1;\n"
                 "    }\n"
