@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.10'
+          - os: ubuntu-latest
+            python: '3.12'
+          - os: macos-latest
+            python: '3.12'
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install development dependencies
+        run: python -m pip install -r requirements/dev.txt
+      - name: Check Python and C formatting
+        run: |
+          make quality PYTHON=python
+          make runtime-format-check
+      - name: Run unit and native integration tests
+        run: make test PYTHON=python
+      - name: Convert, build, and run a model
+        run: make demo PYTHON=python
+
+  reference:
+    name: LiteRT reference / Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install reference dependencies
+        run: python -m pip install -r requirements/dev.txt -r requirements/litert.txt
+      - name: Run runtime reference tests
+        run: python -m pytest tests/runtime -q

@@ -1,0 +1,52 @@
+# Build configuration (copy to make.inc and edit)
+# Uncomment and set as needed. Default: native gcc.
+
+# --- Toolchain (leave empty for native gcc) ---
+# CROSS_COMPILE = /path/to/arm-gcc-
+# Or set CC/AR directly:
+# CC = $(CROSS_COMPILE)gcc
+# AR = $(CROSS_COMPILE)ar
+
+# --- Generated models (converter --out-dir) ---
+# BUILD_DIR = build/native
+# Use a different build directory per toolchain/target.
+# GENERATED_DIR = models/generated
+# MODEL = <model_name>
+#   make MODEL=<name>  ->  build/libaidget.a + build/aidget
+# The generated <MODEL>_demo.c must exist before building.
+
+# --- Optional features ---
+# AIDGET_ENABLE_TIME_TEST = 1
+#   Shows per-op latency; mem-bound ops also print MB/s (AIDGET_TIMER_END_BW),
+#   compute ops print MFLOPS (AIDGET_TIMER_END_FLOPS).
+# AIDGET_ENABLE_TENSOR_DUMP = 1
+# Optional: only dump one op id when tensor dump is on (default -1 = all)
+# C_FLAGS_EXTRA = -DAIDGET_DUMP_MATCH_ID=55
+
+# --- Extra C flags (e.g. -march=..., -D..., -I...) ---
+# PROFILE = speed  # speed (-O3) or size (-Os)
+# LTO = 1          # optional, toolchain must support LTO
+# MATMUL_BLOCK4 = 1 # optional FP32 matmul blocking; no extra tensor workspace
+# GEMM_ROW2 = 1     # optional scalar FP32 GEMM row reuse; check target stack/code
+# CFLAGS = -O3     # explicit override
+# C_FLAGS_EXTRA =
+
+# --- Extra linker flags ---
+# LDFLAGS_EXTRA =
+
+# --- Extra source dirs (e.g. for arch-specific .c/.S) ---
+# SOURCE_PATHS_EXTRA =
+
+# --- Example: Raspberry Pi Zero ---
+# CROSS_COMPILE = /path/to/toolchain/bin/armv6-rpi-linux-gnueabihf-
+# C_FLAGS_EXTRA = -march=armv6 -mfloat-abi=hard -mfpu=vfp -marm
+
+# --- Example: RK3562 ---
+# CROSS_COMPILE = /path/to/aarch64-buildroot-linux-gnu_sdk-buildroot/bin/aarch64-buildroot-linux-gnu-
+# C_FLAGS_EXTRA = -DNEON_ENABLE=1  # optional native AArch64 NEON intrinsics
+
+# CONV_PACK4 = 1    # requires converter --conv-pack4; offline weight reordering, same parameter bytes
+
+# Optional integer scalar/DSP kernels (also convert with --cmsis-nn).
+# CMSIS_NN = 1
+# CMSIS_NN_PATH = /path/to/CMSIS-NN

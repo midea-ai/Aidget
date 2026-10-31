@@ -1,0 +1,4 @@
+# Reference inference and end-to-end consistency checks.
+-r converter.txt
+pytest
+tensorflow

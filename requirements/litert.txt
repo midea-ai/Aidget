@@ -1,0 +1,4 @@
+# Optional real TFLite/LiteRT comparisons; host only, no training framework.
+-r converter.txt
+pytest
+ai-edge-litert==2.3.0

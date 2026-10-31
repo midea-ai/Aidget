@@ -1,0 +1,15 @@
+Aidget
+Copyright (c) 2023-2026 Midea.
+
+Aidget is licensed under the Apache License, Version 2.0.
+See LICENSE for the license terms.
+
+This distribution includes a local Python port of Google's MiniMalloc
+algorithm and generated bindings for the TensorFlow Lite schema.
+Upstream attribution and license locations are documented in
+THIRD_PARTY_NOTICES.md and third_party/minimalloc/README.md.
+The TensorFlow Lite schema is copyright 2017 The TensorFlow Authors.
+
+The Aidget name and logo identify the project. The Apache License does
+not grant permission to use trade names, trademarks, service marks, or
+product names except as stated in Section 6 of that license.

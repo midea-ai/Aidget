@@ -1,0 +1,2 @@
+# Core TFLite conversion; development and reference inference are optional.
+-r requirements/converter.txt

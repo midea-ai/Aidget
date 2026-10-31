@@ -1,0 +1,6 @@
+# TFLite analysis and static C code generation (no TensorFlow or PyTorch needed).
+numpy
+flatbuffers
+tflite
+pandas
+matplotlib
